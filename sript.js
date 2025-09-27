@@ -1,21 +1,20 @@
-const menuToggle = document.getElementById('menuToggle');
-const navRight = document.getElementById('navRight');
+const menuToggle = document.getElementById("menuToggle");
+const navRight = document.getElementById("navRight");
+const navLinks = document.querySelectorAll(".nav-links a");
 
-menuToggle.addEventListener('click', () => {
-  navRight.classList.toggle('active');
-  menuToggle.classList.toggle('open');
+menuToggle.addEventListener("click", () => {
+  navRight.classList.toggle("active");
+  menuToggle.classList.toggle("open");
 });
 
-
-
-// Close mobile menu when clicking on a link
-const navItems = document.querySelectorAll(".nav-links a");
-navItems.forEach(item => {
-  item.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuToggle.classList.remove("active");
+// close menu when clicking nav link
+navLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    navRight.classList.remove("active");
+    menuToggle.classList.remove("open");
   });
 });
+
 
 // ==============================
 // Phone mockup carousel with blur focus + open on side click
@@ -256,5 +255,70 @@ reviews.forEach(review => {
   review.addEventListener('mouseleave', () => {
     review.style.transform = 'translateY(0)';
     review.style.boxShadow = 'var(--shadow)';
+  });
+});
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Users");
+  var action = e.parameter.action;
+  
+  if (action === "signup") {
+    var email = e.parameter.email;
+    var password = e.parameter.password;
+    var name = e.parameter.name;
+    
+    // Check if user already exists
+    var data = sheet.getDataRange().getValues();
+    for (var i = 1; i < data.length; i++) {
+      if (data[i][2] === email) {
+        return ContentService.createTextOutput(JSON.stringify({status: "error", message: "User exists"}));
+      }
+    }
+    
+    // Add new user
+    sheet.appendRow([sheet.getLastRow(), name, email, password, new Date()]);
+    return ContentService.createTextOutput(JSON.stringify({status: "success"}));
+  }
+  
+  if (action === "login") {
+    var email = e.parameter.email;
+    var password = e.parameter.password;
+    var data = sheet.getDataRange().getValues();
+    
+    for (var i = 1; i < data.length; i++) {
+      if (data[i][2] === email && data[i][3] === password) {
+        return ContentService.createTextOutput(JSON.stringify({
+          status: "success",
+          name: data[i][1],
+          email: data[i][2]
+        }));
+      }
+    }
+    
+    return ContentService.createTextOutput(JSON.stringify({status: "error", message: "Invalid login"}));
+  }
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const profileDropdown = document.getElementById("profileDropdown");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  // Toggle dropdown on mobile 3-dot click
+  mobileMenuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent closing immediately
+    profileDropdown.style.display =
+      profileDropdown.style.display === "block" ? "none" : "block";
+  });
+
+  // Logout
+  logoutBtn?.addEventListener("click", () => {
+    localStorage.clear();
+    window.location.href = "index.html";
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!profileDropdown.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+      profileDropdown.style.display = "none";
+    }
   });
 });

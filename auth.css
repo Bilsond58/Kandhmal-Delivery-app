@@ -1,0 +1,108 @@
+/* Animated Gradient Background */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+
+  /* Gradient with multiple colors (green, teal, light blue, lime) */
+  background: linear-gradient(-45deg, #00c853, #1de9b6, #64dd17, #81d4fa);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+
+/* Animation keyframes */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Auth Box */
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+.auth-box {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.auth-box h2 {
+  margin-bottom: 20px;
+  color: #222;
+  font-weight: 700;
+}
+
+/* Inputs */
+.form-group {
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #00c853;
+  box-shadow: 0 0 6px rgba(0, 200, 83, 0.4);
+}
+
+/* Buttons */
+.btn-login,
+.btn-signup {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+
+  background: linear-gradient(45deg, #00c853, #43a047, #1de9b6);
+  background-size: 300% 300%;
+  animation: gradientBG 8s ease infinite;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-login:hover,
+.btn-signup:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 200, 83, 0.5);
+}
+
+/* Switch text */
+.switch-text {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #333;
+}
+
+.switch-text a {
+  color: #00c853;
+  font-weight: 500;
+}

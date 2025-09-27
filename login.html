@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - AMA KANDHAMAL</title>
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    /* Full-page animated background */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      /* AMA Kandhamal theme gradient */
+      background: linear-gradient(-45deg, #e6ffe6, #ccffcc, #f0fff0, #ffffff);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .auth-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      width: 350px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .auth-container h2 {
+      margin-bottom: 20px;
+      color: #28a745; /* Green brand color */
+      font-weight: bold;
+    }
+
+    .auth-container input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .auth-container button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      background: linear-gradient(90deg, #28a745, #4cd964);
+      color: #fff;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .auth-container button:hover {
+      background: linear-gradient(90deg, #218838, #3ecf8e);
+      transform: scale(1.03);
+    }
+
+    .auth-container .extra {
+      margin-top: 10px;
+    }
+
+    .auth-container .extra a {
+      color: #28a745;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    #login-message {
+      margin-top: 10px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Login</h2>
+    <form id="login-form">
+      <input type="email" name="Email" placeholder="Email" required>
+      <input type="password" name="Password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p id="login-message"></p>
+    <div class="extra">
+      <a href="forgot-password.html">Forgot Password?</a>
+    </div>
+    <div class="extra">
+      Don’t have an account? <a href="signup.html">Sign Up</a>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const loginForm = document.getElementById("login-form");
+    const loginMsg = document.getElementById("login-message");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(loginForm);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        // Replace with your SheetDB API URL
+        const url = `https://sheetdb.io/api/v1/mla5x3b5pn874/search?Email=${encodeURIComponent(data.Email)}&Password=${encodeURIComponent(data.Password)}`;
+        const res = await fetch(url);
+        const result = await res.json();
+
+        if (result.length > 0) {
+          loginMsg.style.color = "green";
+          loginMsg.textContent = "✅ Login successful!";
+          localStorage.setItem("isLoggedIn", "true");
+          localStorage.setItem("userEmail", data.Email);
+
+          // Redirect to home page
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1000);
+        } else {
+          loginMsg.style.color = "red";
+          loginMsg.textContent = "⚠️ Invalid email or password!";
+        }
+      } catch (err) {
+        console.error(err);
+        loginMsg.style.color = "red";
+        loginMsg.textContent = "⚠️ Error connecting to database.";
+      }
+    });
+  });
+  </script>
+</body>
+</html>
